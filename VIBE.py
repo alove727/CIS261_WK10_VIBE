@@ -111,7 +111,8 @@ def display_students(students):
 
     name_width = max(22, max(len(student.name) for student in students))
     id_width = max(14, max(len(student.id) for student in students))
-    print("\n---ALL STUDENT RECORDS---\n")
+    print("=" * (name_width + id_width + 44))
+    print("\nALL STUDENT RECORDS\n")
     print(
         f"{'Name':<{name_width}} {'ID':<{id_width}} {'Test 1':>8} {'Test 2':>8} "
         f"{'Test 3':>8} {'Average':>9} {'Grade':>5}"
