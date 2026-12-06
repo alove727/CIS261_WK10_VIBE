@@ -156,11 +156,11 @@ def search_student(students):
 
     print("\nFound Student:")
     for student in matches:
-        print(f"    Name: {student.name}\n")
-        print(f"    ID: {student.id}\n")
+        print(f"    Name: {student.name}")
+        print(f"    ID: {student.id}")
         for test_number, score in enumerate(student.test_scores, start=1):
             print(f"    Test {test_number}: {score:.2f}")
-        print(f"    Average: {student.average:.2f}\n")
+        print(f"    Average: {student.average:.2f}")
         print(f"    Grade: {student.grade}\n")
 
 
