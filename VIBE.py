@@ -168,7 +168,7 @@ def read_menu_choice():
         "2. Display all students\n"
         "3. Display class statistics\n"
         "4. Search by student name\n"
-        "5. Save and exit"
+        "5. Save and exit (or press ESC)"
     )
 
     prompt = "Select an option (1-5) or ESC to exit:  "
