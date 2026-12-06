@@ -134,12 +134,14 @@ def display_statistics(students):
         return
 
     averages = [student.average for student in students]
+    highest_student = max(students, key=lambda student: student.average)
+    lowest_student = min(students, key=lambda student: student.average)
     print("\n" + "=" * 50)
     print("CLASS STATISTICS")
     print("=" * 50)
     print(f"Class average:   {sum(averages) / len(averages):.2f}")
-    print(f"Highest average: {max(averages):.2f} {Student}")
-    print(f"Lowest average:  {min(averages):.2f} {Student}")
+    print(f"Highest average: {highest_student.average:.2f} ({highest_student.name})")
+    print(f"Lowest average:  {lowest_student.average:.2f} ({lowest_student.name})")
  
 
 
