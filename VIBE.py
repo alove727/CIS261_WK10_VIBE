@@ -234,7 +234,6 @@ def main():
             display_statistics(students)
         else:
             print("Invalid option. Choose 1-5 or press ESC to exit.")
-    save_students(students)
 
 
 if __name__ == "__main__":
