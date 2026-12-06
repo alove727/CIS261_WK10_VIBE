@@ -99,7 +99,7 @@ def add_student(students):
     students.append(student)
     print(
         f"\nAdded Student: {student.name} ({student.id})\n"
-        f"Average: {student.average:.2f} | Grade: {student.grade}."
+        f"Average: {student.average:.2f} | Grade: {student.grade}.\n"
     )
     save_students(students)
 
