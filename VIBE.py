@@ -168,12 +168,14 @@ def read_menu_choice():
         "2. Display all students\n"
         "3. Display class statistics\n"
         "4. Search by student name\n"
-        "ESC. Save and exit"
+        "5. Save and exit"
     )
 
+    prompt = "Select an option (1-5) or ESC to exit:  "
     if not sys.stdin.isatty():
-        return input("Select an option (1-5) or ESC to exit:  ").strip()
+        return input(prompt).strip()
 
+    print(prompt, end="", flush=True)
     if os.name == "nt":
         import msvcrt
 
@@ -200,7 +202,7 @@ def main():
     students = load_students()
     while True:
         choice = read_menu_choice().casefold()
-        if choice in ("\x1b", "esc"):
+        if choice in ("5", "\x1b", "esc"):
             save_students(students)
             print("Goodbye!")
             break
@@ -213,7 +215,7 @@ def main():
         elif choice == "4":
             search_student(students)
         else:
-            print("Invalid option. Choose 1-4 or press ESC to exit.")
+            print("Invalid option. Choose 1-5 or press ESC to exit.")
 
 
 if __name__ == "__main__":
