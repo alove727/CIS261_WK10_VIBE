@@ -148,7 +148,7 @@ def search_student(students):
     print("\n" + "=" * 50)
     print("SEARCH STUDENT")
     print("=" * 50)
-    name = input("\nEnter the student name to search for: ").strip()
+    name = input("Enter the student name to search for: ").strip()
     matches = [
         student for student in students
         if student.name.casefold() == name.casefold()
