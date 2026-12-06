@@ -148,7 +148,7 @@ def display_statistics(students):
         grade_counts[student.grade] += 1
     print("\nClass Distribution")
     for grade, count in grade_counts.items():
-        print(f"{grade}: {count} students")
+        print(f"    {grade}: {count} students")
 
 def search_student(students):
     if not students:
