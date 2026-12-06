@@ -172,7 +172,7 @@ def read_menu_choice():
     )
 
     if not sys.stdin.isatty():
-        return input("Select an option: ").strip()
+        return input("Select an option (1-5) or ESC to exit:  ").strip()
 
     if os.name == "nt":
         import msvcrt
@@ -192,9 +192,6 @@ def read_menu_choice():
 
     print("ESC" if key == "\x1b" else key)
     return key
-
-def get_menu_choice():
-    return input("Select an option (1-5) or ESC to exit:  ")
 
 def main():
     print("=" * 50)
