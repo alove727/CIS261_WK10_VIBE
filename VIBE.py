@@ -99,7 +99,7 @@ def add_student(students):
     students.append(student)
     print(
         f"\nAdded Student: {student.name} ({student.id})\n"
-        f"Average: {student.average:.2f} | Grade: {student.grade}.\n"
+        f"Average: {student.average:.2f} | Grade: {student.grade}\n"
     )
     save_students(students)
 
@@ -111,7 +111,7 @@ def display_students(students):
 
     name_width = max(22, max(len(student.name) for student in students))
     id_width = max(14, max(len(student.id) for student in students))
-    print("\nStudent Records")
+    print("\n---ALL STUDENT RECORDS---\n")
     print(
         f"{'Name':<{name_width}} {'ID':<{id_width}} {'Test 1':>8} {'Test 2':>8} "
         f"{'Test 3':>8} {'Average':>9} {'Grade':>5}"
