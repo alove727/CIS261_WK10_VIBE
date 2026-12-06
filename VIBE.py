@@ -174,7 +174,7 @@ def read_menu_choice():
         "5. Save and exit (or press ESC)"
     )
 
-    prompt = "Select an option (1-5) or ESC to exit:  "
+    prompt = "\nSelect an option (1-5) or ESC to exit:  "
     if not sys.stdin.isatty():
         return input(prompt).strip()
 
