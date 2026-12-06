@@ -61,7 +61,7 @@ def save_students(students):
                     f"{student.name}|{student.id}|{scores}|"
                     f"{student.average:.2f}|{student.grade}\n"
                 )
-        print(f"Student records saved to {FILE_NAME}.")
+        print(f"Saved {len(students)} student records to {FILE_NAME}.")
         return True
     except (OSError, UnicodeError) as error:
         print(f"Could not save student records: {error}")
