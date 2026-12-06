@@ -134,10 +134,13 @@ def display_statistics(students):
         return
 
     averages = [student.average for student in students]
-    print("\nClass Statistics")
-    print(f"Highest average: {max(averages):.2f}")
-    print(f"Lowest average:  {min(averages):.2f}")
+    print("\n" + "=" * 50)
+    print("CLASS STATISTICS")
+    print("=" * 50)
     print(f"Class average:   {sum(averages) / len(averages):.2f}")
+    print(f"Highest average: {max(averages):.2f} ([student.name])")
+    print(f"Lowest average:  {min(averages):.2f} ([student.name])")
+ 
 
 
 def search_student(students):
