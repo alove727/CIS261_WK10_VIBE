@@ -145,7 +145,7 @@ def search_student(students):
         print("\nNo student records to search.")
         return
 
-    print("=" * 50)
+    print("\n" + "=" * 50)
     print("SEARCH STUDENT")
     print("=" * 50)
     name = input("\nEnter the student name to search for: ").strip()
