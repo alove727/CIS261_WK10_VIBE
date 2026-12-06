@@ -138,8 +138,8 @@ def display_statistics(students):
     print("CLASS STATISTICS")
     print("=" * 50)
     print(f"Class average:   {sum(averages) / len(averages):.2f}")
-    print(f"Highest average: {max(averages):.2f} ([student.name])")
-    print(f"Lowest average:  {min(averages):.2f} ([student.name])")
+    print(f"Highest average: {max(averages):.2f} {student.name}")
+    print(f"Lowest average:  {min(averages):.2f} {student.name}")
  
 
 
