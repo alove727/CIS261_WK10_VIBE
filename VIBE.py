@@ -163,7 +163,7 @@ def search_student(students):
 
 def read_menu_choice():
     print(
-        "\nStudent Grade Calculator\n"
+        "\n---Student Grade Calculator---\n"
         "1. Add a student\n"
         "2. Display all students\n"
         "3. Display class statistics\n"
@@ -193,8 +193,13 @@ def read_menu_choice():
     print("ESC" if key == "\x1b" else key)
     return key
 
+def get_menu_choice():
+    return input("Select an option (1-5) or ESC to exit:  ")
 
 def main():
+    print("=" * 50)
+    print("WELCOME TO THE STUDENT GRADE CALCULATOR")
+    print("=" * 50)
     students = load_students()
     while True:
         choice = read_menu_choice().casefold()
