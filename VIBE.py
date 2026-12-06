@@ -145,13 +145,16 @@ def search_student(students):
         print("\nNo student records to search.")
         return
 
+    print("=" * 50)
+    print("SEARCH STUDENT")
+    print("=" * 50)
     name = input("\nEnter the student name to search for: ").strip()
     matches = [
         student for student in students
         if student.name.casefold() == name.casefold()
     ]
     if not matches:
-        print(f"No student found with the name '{name}'.")
+        print(f"No student found with the name: {name}")
         return
 
     print("\nFound Student:")
