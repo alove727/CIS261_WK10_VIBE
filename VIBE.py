@@ -163,10 +163,10 @@ def search_student(students):
 
 
 def read_menu_choice():
+    print("\n" + "=" * 50)
+    print("STUDENT GRADE CALCULATOR")
+    print("=" * 50 + "\n")
     print(
-        "\n" + "=" * 50 + "\n"
-        "STUDENT GRADE CALCULATOR"
-        "=" * 50 + "\n"
         "1. Add a student\n"
         "2. Display all students\n"
         "3. Display class statistics\n"
