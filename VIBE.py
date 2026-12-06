@@ -101,7 +101,7 @@ def add_student(students):
         f"\n    Added Student: {student.name} ({student.id})\n"
         f"      Average: {student.average:.2f} | Grade: {student.grade}\n"
     )
-    save_students(students)
+    #save_students(students)
 
 
 def display_students(students):
@@ -234,6 +234,7 @@ def main():
             display_statistics(students)
         else:
             print("Invalid option. Choose 1-5 or press ESC to exit.")
+    save_students(students)
 
 
 if __name__ == "__main__":
