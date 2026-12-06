@@ -98,8 +98,8 @@ def add_student(students):
     student = Student(name, student_id, scores)
     students.append(student)
     print(
-        f"\nAdded Student: {student.name} ({student.id})\n"
-        f"Average: {student.average:.2f} | Grade: {student.grade}\n"
+        f"\n    Added Student: {student.name} ({student.id})\n"
+        f"      Average: {student.average:.2f} | Grade: {student.grade}\n"
     )
     save_students(students)
 
@@ -142,8 +142,13 @@ def display_statistics(students):
     print(f"Class average:   {sum(averages) / len(averages):.2f}")
     print(f"Highest average: {highest_student.average:.2f} ({highest_student.name})")
     print(f"Lowest average:  {lowest_student.average:.2f} ({lowest_student.name})")
- 
 
+    grade_counts = {grade: 0 for grade in ("A", "B", "C", "D", "F")}
+    for student in students:
+        grade_counts[student.grade] += 1
+    print("\nClass Distribution")
+    for grade, count in grade_counts.items():
+        print(f"{grade}: {count} students")
 
 def search_student(students):
     if not students:
