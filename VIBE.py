@@ -170,8 +170,8 @@ def read_menu_choice():
     print(
         "1. Add a student\n"
         "2. Display all students\n"
-        "3. Display class statistics\n"
-        "4. Search by student name\n"
+        "3. Search by student name\n"
+        "4. Display class statistics\n"
         "5. Save and exit (or press ESC)"
     )
 
@@ -215,9 +215,9 @@ def main():
         elif choice == "2":
             display_students(students)
         elif choice == "3":
-            display_statistics(students)
-        elif choice == "4":
             search_student(students)
+        elif choice == "4":
+            display_statistics(students)
         else:
             print("Invalid option. Choose 1-5 or press ESC to exit.")
 
