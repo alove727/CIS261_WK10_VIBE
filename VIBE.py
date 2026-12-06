@@ -1,0 +1,218 @@
+#Angelica Love
+#CIS261
+#WK10 VIBE Coding
+
+import os
+import sys
+
+
+FILE_NAME = "student_grades.txt"
+
+
+class Student:
+    def __init__(self, name, student_id, test_scores):
+        self.name = name
+        self.id = student_id
+        self.test_scores = test_scores
+        self.average = sum(test_scores) / len(test_scores)
+        self.grade = self.calculate_grade()
+
+    def calculate_grade(self):
+        if self.average >= 90:
+            return "A"
+        if self.average >= 80:
+            return "B"
+        if self.average >= 70:
+            return "C"
+        if self.average >= 60:
+            return "D"
+        return "F"
+
+
+def load_students():
+    students = []
+    try:
+        with open(FILE_NAME, "r", encoding="utf-8") as file:
+            for line_number, line in enumerate(file, start=1):
+                fields = line.rstrip("\n").split("|")
+                if len(fields) != 7:
+                    print(f"Skipping invalid record on line {line_number}.")
+                    continue
+                try:
+                    scores = [float(fields[index]) for index in range(2, 5)]
+                    if not all(0 <= score <= 100 for score in scores):
+                        raise ValueError("scores must be between 0 and 100")
+                    students.append(Student(fields[0], fields[1], scores))
+                except ValueError:
+                    print(f"Skipping invalid record on line {line_number}.")
+    except FileNotFoundError:
+        print(f"No saved records found. They will be created in {FILE_NAME}.")
+    except (OSError, UnicodeError) as error:
+        print(f"Could not load student records: {error}")
+    return students
+
+
+def save_students(students):
+    try:
+        with open(FILE_NAME, "w", encoding="utf-8") as file:
+            for student in students:
+                scores = "|".join(f"{score:.2f}" for score in student.test_scores)
+                file.write(
+                    f"{student.name}|{student.id}|{scores}|"
+                    f"{student.average:.2f}|{student.grade}\n"
+                )
+        print(f"Student records saved to {FILE_NAME}.")
+        return True
+    except (OSError, UnicodeError) as error:
+        print(f"Could not save student records: {error}")
+        return False
+
+
+def get_nonempty_text(prompt, field_name):
+    while True:
+        value = input(prompt).strip()
+        if not value:
+            print(f"{field_name} cannot be blank.")
+        elif "|" in value or "\n" in value or "\r" in value:
+            print(f"{field_name} cannot contain a pipe or newline.")
+        else:
+            return value
+
+
+def get_test_score(test_number):
+    while True:
+        try:
+            score = float(input(f"Enter Test {test_number} score (0-100): "))
+            if 0 <= score <= 100:
+                return score
+            print("Score must be between 0 and 100.")
+        except ValueError:
+            print("Please enter a valid number.")
+
+
+def add_student(students):
+    print("\nAdd Student")
+    name = get_nonempty_text("Enter student name: ", "Name")
+    student_id = get_nonempty_text("Enter student ID: ", "ID")
+    scores = [get_test_score(number) for number in range(1, 4)]
+    student = Student(name, student_id, scores)
+    students.append(student)
+    print(
+        f"Added {student.name}: average {student.average:.2f}, "
+        f"grade {student.grade}."
+    )
+    save_students(students)
+
+
+def display_students(students):
+    if not students:
+        print("\nNo student records to display.")
+        return
+
+    name_width = max(22, max(len(student.name) for student in students))
+    id_width = max(14, max(len(student.id) for student in students))
+    print("\nStudent Records")
+    print(
+        f"{'Name':<{name_width}} {'ID':<{id_width}} {'Test 1':>8} {'Test 2':>8} "
+        f"{'Test 3':>8} {'Average':>9} {'Grade':>5}"
+    )
+    print("-" * (name_width + id_width + 44))
+    for student in students:
+        print(
+            f"{student.name:<{name_width}} {student.id:<{id_width}} "
+            f"{student.test_scores[0]:>8.2f} {student.test_scores[1]:>8.2f} "
+            f"{student.test_scores[2]:>8.2f} {student.average:>9.2f} "
+            f"{student.grade:>5}"
+        )
+
+
+def display_statistics(students):
+    if not students:
+        print("\nClass statistics are unavailable: no student records.")
+        return
+
+    averages = [student.average for student in students]
+    print("\nClass Statistics")
+    print(f"Highest average: {max(averages):.2f}")
+    print(f"Lowest average:  {min(averages):.2f}")
+    print(f"Class average:   {sum(averages) / len(averages):.2f}")
+
+
+def search_student(students):
+    if not students:
+        print("\nNo student records to search.")
+        return
+
+    name = input("\nEnter the student name to search for: ").strip()
+    matches = [
+        student for student in students
+        if student.name.casefold() == name.casefold()
+    ]
+    if not matches:
+        print(f"No student found with the name '{name}'.")
+        return
+
+    print("\nSearch Results")
+    for student in matches:
+        print(
+            f"{student.name} (ID: {student.id}) - "
+            f"Tests: {', '.join(f'{score:.2f}' for score in student.test_scores)}; "
+            f"Average: {student.average:.2f}; Grade: {student.grade}"
+        )
+
+
+def read_menu_choice():
+    print(
+        "\nStudent Grade Calculator\n"
+        "1. Add a student\n"
+        "2. Display all students\n"
+        "3. Display class statistics\n"
+        "4. Search by student name\n"
+        "ESC. Save and exit"
+    )
+
+    if not sys.stdin.isatty():
+        return input("Select an option: ").strip()
+
+    if os.name == "nt":
+        import msvcrt
+
+        key = msvcrt.getwch()
+    else:
+        import termios
+        import tty
+
+        terminal = sys.stdin.fileno()
+        previous_settings = termios.tcgetattr(terminal)
+        try:
+            tty.setraw(terminal)
+            key = sys.stdin.read(1)
+        finally:
+            termios.tcsetattr(terminal, termios.TCSADRAIN, previous_settings)
+
+    print("ESC" if key == "\x1b" else key)
+    return key
+
+
+def main():
+    students = load_students()
+    while True:
+        choice = read_menu_choice().casefold()
+        if choice in ("\x1b", "esc"):
+            save_students(students)
+            print("Goodbye!")
+            break
+        if choice == "1":
+            add_student(students)
+        elif choice == "2":
+            display_students(students)
+        elif choice == "3":
+            display_statistics(students)
+        elif choice == "4":
+            search_student(students)
+        else:
+            print("Invalid option. Choose 1-4 or press ESC to exit.")
+
+
+if __name__ == "__main__":
+    main()
