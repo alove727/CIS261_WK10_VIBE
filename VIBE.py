@@ -99,7 +99,7 @@ def add_student(students):
     students.append(student)
     print(
         f"\n    Added Student: {student.name} ({student.id})\n"
-        f"      Average: {student.average:.2f} | Grade: {student.grade}\n"
+        f"    Average: {student.average:.2f} | Grade: {student.grade}\n"
     )
     #save_students(students)
 
@@ -221,8 +221,9 @@ def main():
     while True:
         choice = read_menu_choice().casefold()
         if choice in ("5", "\x1b", "esc"):
+            print("\nSaving records...")
             save_students(students)
-            print("Goodbye!")
+            print("Thank you for using The Student Grade Calculator, Goodbye!")
             break
         if choice == "1":
             add_student(students)
