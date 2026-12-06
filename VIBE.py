@@ -154,12 +154,12 @@ def search_student(students):
         print(f"No student found with the name '{name}'.")
         return
 
-    print("\nSearch Results")
+    print("\nFound Student:")
     for student in matches:
-        print(f"Found {student.name}\nID: {student.id}")
+        print(f"    Name: {student.name}\n  ID: {student.id}")
         for test_number, score in enumerate(student.test_scores, start=1):
-            print(f"Test {test_number}: {score:.2f}")
-        print(f"Average: {student.average:.2f}; Grade: {student.grade}")
+            print(f"    Test {test_number}: {score:.2f}")
+        print(f"    Average: {student.average:.2f};     Grade: {student.grade}")
 
 
 def read_menu_choice():
