@@ -146,7 +146,7 @@ def display_statistics(students):
     grade_counts = {grade: 0 for grade in ("A", "B", "C", "D", "F")}
     for student in students:
         grade_counts[student.grade] += 1
-    print("\nClass Distribution")
+    print("\nClass Distribution:")
     for grade, count in grade_counts.items():
         print(f"    {grade}: {count} students")
 
